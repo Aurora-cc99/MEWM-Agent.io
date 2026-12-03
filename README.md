@@ -1,6 +1,6 @@
 # MEWM-Agent Project Page
 
-Official project page repository for **MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering**.
+Official project page repository for **MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering**.
 
 - **Code Repository**: <https://github.com/Aurora-cc99/MEWM-Agent>
 - **Hugging Face**: *(Coming soon)*

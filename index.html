@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary Meta Tags -->
-  <meta name="title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering">
+  <meta name="title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering">
   <meta name="description" content="MEWM-Agent is a multi-agent interactive emotional world model for long-video micro-expression question answering (ME-LVQA), achieving state-of-the-art performance across CAS(ME)², SAMM-LV, CAS(ME)³, and 4DME.">
   <meta name="keywords" content="Long-video micro-expression question answering, ME-LVQA, emotional world model, multi-agent collaboration, evidence-guided policy optimization, WAEPO, affective computing">
   <meta name="author" content="Haolin Chang, Fuze Tian, Lei Jiang, Lixin Zhang, Jingyu Liu, Kun Qian, Qinglin Zhao, Bin Hu, Björn W. Schuller">
@@ -16,19 +16,19 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lanzhou University & Beijing Institute of Technology">
-  <meta property="og:title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering">
-  <meta property="og:description" content="A multi-agent interactive emotional world model unifying AU-centered dual-timescale dynamics, counterfactual verification, four-layer memory, and WAEPO on-policy distillation for ME-LVQA.">
+  <meta property="og:title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering">
+  <meta property="og:description" content="A multi-agent interactive emotional world model unifying AU-centered dual-timescale dynamics, counterfactual token masking, four-layer memory, and bidirectional WAEPO (OPD + SITT) for ME-LVQA.">
   <meta property="og:url" content="https://aurora-cc99.github.io/MEWM-Agent.io/">
   <meta property="og:image" content="static/images/F1.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering">
+  <meta name="twitter:title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering">
   <meta name="twitter:description" content="A multi-agent interactive emotional world model for long-video micro-expression question answering (ME-LVQA).">
   <meta name="twitter:image" content="static/images/F1.png">
 
   <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering">
+  <meta name="citation_title" content="MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering">
   <meta name="citation_author" content="Chang, Haolin">
   <meta name="citation_author" content="Tian, Fuze">
   <meta name="citation_author" content="Jiang, Lei">
@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
-  <title>MEWM-Agent | Long-video Micro-expression Question Answering</title>
+  <title>MEWM-Agent | Long-Video Micro-Expression Question Answering</title>
 
   <link rel="icon" href="data:,">
 
@@ -121,7 +121,7 @@
         <div class="container is-max-desktop">
           <div class="columns is-centered">
             <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-video Micro-expression Question Answering</h1>
+              <h1 class="title is-1 publication-title">MEWM-Agent: A Multi-Agent Interactive Emotional World Model for Long-Video Micro-Expression Question Answering</h1>
 
               <!-- 1. Authors -->
               <div class="is-size-5 publication-authors">
@@ -197,11 +197,11 @@
         <div class="teaser-1x2-grid">
           <figure class="teaser-card">
             <img src="static/images/F0.png" alt="Comparison of ME analysis paradigms: (a) Traditional ME Analysis, (b) MLLM-based ME Analysis, and (c) Proposed MEWM-Agent" loading="eager">
-            <p class="figure-note"><strong>Comparison of ME Analysis Paradigms:</strong> (a) Traditional methods directly predict emotion categories without an evidence chain. (b) MLLM-based methods generate descriptions but suffer from reasoning hallucinations. (c) MEWM-Agent performs verifiable causal reasoning through multi-agent collaboration with shared memory.</p>
+            <p class="figure-note"><strong>Comparison of ME Analysis Paradigms:</strong> (a) Traditional methods predict emotion categories without an evidence chain. (b) MLLM-based methods generate descriptions but suffer from reasoning hallucinations. (c) MEWM-Agent performs verifiable causal reasoning through multi-agent collaboration over shared memory.</p>
           </figure>
           <figure class="teaser-card">
             <img src="static/images/radar_all_methods.png" alt="Comprehensive radar comparison of MEWM-Agent and 13 MLLM baselines across CAS(ME)², SAMM-LV, CAS(ME)³, and 4DME" loading="eager">
-            <p class="figure-note"><strong>All-Benchmark Leadership:</strong> Multi-dimensional comparison across CAS(ME)<sup>2</sup>, SAMM-LV, CAS(ME)<sup>3</sup>, and 4DME showing MEWM-Agent establishing the outer performance envelope on every metric.</p>
+            <p class="figure-note"><strong>All-Benchmark Leadership:</strong> Multi-dimensional comparison across CAS(ME)<sup>2</sup>, SAMM-LV, CAS(ME)<sup>3</sup>, and 4DME showing MEWM-Agent establishing the outer performance envelope across all ten evaluation metrics.</p>
           </figure>
         </div>
       </div>
@@ -216,25 +216,23 @@
             <h2 class="title is-3" id="abstract">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Long-video micro-expression question answering (<strong>ME-LVQA</strong>) requires spotting brief,
-                low-amplitude micro-expressions (MEs) across thousands of frames, attributing them to emotional states,
-                and generating a coherent global narrative. Although existing methods have improved ME representation
-                and event spotting, they exhibit two fundamental limitations: they cannot reliably separate
-                expression-related motion from head movement and confounding facial activity, and they do not sustain
-                verifiable AU-to-emotion evidence chains across video segments. To address these limitations, we present
-                <strong>MEWM-Agent</strong>, a multi-agent interactive emotional world model for ME-LVQA. A future event
-                perception mechanism learns subject-specific facial dynamics from AU-centered dual-timescale historical
-                states and fuses them with structured prediction deviations to generate candidate intervals. Building on
-                this perception, four specialized agents progressively verify motion evidence, attribute AUs, and
-                formulate emotion hypotheses. A four-layer working, episodic, semantic, and global memory system with
-                evidence token regulation preserves cross-segment context and evidence provenance within a bounded token
-                budget. To stabilize policy optimization, <strong>World Model Anchored Evidence-guided Policy
-                Optimization (WAEPO)</strong> adopts On-Policy Distillation, in which a teacher policy supplies
-                on-policy trajectories whose reward distribution tracks the student's, advantage baselines compute
-                exclusively from student samples, and supervision enters through a decoupled likelihood term.
-                Hierarchical process rewards further constrain policy updates by outcome correctness, evidence
-                sufficiency, and causal consistency. Experiments on four long-video datasets demonstrate
-                state-of-the-art performance in ME spotting, ME understanding, and ME-LVQA.
+                Long-video micro-expression question answering (<strong>ME-LVQA</strong>) requires spotting fleeting,
+                low-amplitude micro-expressions (MEs) across untrimmed videos and reasoning over their emotional
+                evolution. Although existing methods have improved local motion representation and interval spotting,
+                they still struggle to separate expression-related motion from head movements and confounding facial
+                activity, and fail to sustain verifiable action unit (AU)-to-emotion evidence chains across segments. To
+                address these limitations, we propose <strong>MEWM-Agent</strong>, a multi-agent interactive emotional
+                world model for ME-LVQA. Specifically, a future event perception mechanism learns subject-specific
+                facial dynamics from AU-centered dual-timescale historical states and derives candidate intervals from
+                structured prediction deviations. Building on these candidates, role-isolated agents progressively
+                validate motion facts, construct AU temporal dynamic graphs, and verify emotion hypotheses via
+                emotion-conditioned rollouts and counterfactual token masking over a regulated four-layer memory. To
+                optimize the reasoning policy, <strong>World Model Anchored Evidence-guided Policy Optimization
+                (WAEPO)</strong> couples On-Policy Distillation (OPD) with Student-Informed Teacher Training (SITT)
+                under world-model-anchored cascaded rewards, achieving bidirectional teacher-student alignment over
+                student-only advantage baselines. Extensive experiments on four long-video datasets demonstrate that
+                MEWM-Agent attains state-of-the-art performance across ME spotting, interval understanding, and
+                ME-LVQA.
               </p>
             </div>
           </div>
@@ -250,7 +248,7 @@
 
         <div class="scp-table-block">
           <p class="scp-table-caption">
-            <strong>Table I: Agent Roles, Engine Services, and Evidence Visibility.</strong> The Agent Coordination Engine (ACE) organizes reasoning along four progressive evidence levels. Strict role visibility projection prevents premature conclusion leakage and silent consensus while routing independent counterfactual challenges through world-model services.
+            <strong>Table I: Agent Roles, Engine Services, and Evidence Visibility.</strong> The Agent Coordination Engine (ACE) transforms candidate intervals into verified emotion conclusions across four hierarchical evidence levels. Role-specific visibility projection prevents conclusion leakage and silent consensus while combining PRE dynamics primitives with MLLM semantic token masking.
           </p>
           <div class="scp-table-wrap">
             <table class="scp-results-table role-compare-table">
@@ -278,13 +276,13 @@
                 <tr>
                   <td>Reasoning</td>
                   <td>Generate emotion hypotheses; calibrate confidence; produce causal narration</td>
-                  <td>PRE rollout, hypothesis scoring, slot masking</td>
+                  <td>PRE rollout and scoring; MLLM token masking</td>
                   <td>Phase-gated evidence visible; challenges self-directed only</td>
                 </tr>
                 <tr class="ours-row">
                   <td>Critic-verification</td>
-                  <td>Assess hypothesis likelihood and AU slot necessity via counterfactual masking</td>
-                  <td>PRE rollout, scoring, masking, counterfactual comparison</td>
+                  <td>Assess hypothesis likelihood and AU necessity via semantic token masking</td>
+                  <td>PRE rollout, scoring, and comparison; MLLM token masking</td>
                   <td>Emotion hypotheses and supporting evidence visible; final answer hidden</td>
                 </tr>
               </tbody>
@@ -300,32 +298,32 @@
       <div class="container is-max-widescreen">
         <h2 class="title is-3 has-text-centered" id="method">Architecture: Emotional World Model &amp; Multi-Agent Coordination</h2>
 
-        <div class="content has-text-justified" style="max-width: 1080px; margin: 0 auto 1.4rem;">
+        <div class="content has-text-justified" style="max-width: 1120px; margin: 0 auto 1.4rem;">
           <p>
-            <strong>Unified World-Model State Space.</strong> MEWM-Agent interconnects three core engines with a four-layer memory hierarchy (Working &#x1D54E;, Episodic &#x1D53C;, Semantic &#x1D54A;, and Global &#x1D53E;) and evidence-guided reinforcement learning:
-            (1) the <strong>State Representation Engine (SRE)</strong> encodes frame-wise observations into AU-centered dual-timescale states <code>z<sub>t</sub> = (z<sub>t</sub><sup>s</sup>, z<sub>t</sub><sup>m</sup>, z<sub>t</sub><sup>e</sup>)</code> separating slow subject-specific baselines from fast transient facial motion;
-            (2) the <strong>Prediction and Rollout Engine (PRE)</strong> models subject-specific stationary dynamics, removes scene and physiological fluctuations to compute the normalized decomposed prediction error <code>S<sub>t</sub></code> for future event perception, and provides emotion-conditioned trajectory rollouts; and
-            (3) the <strong>Agent Coordination Engine (ACE)</strong> orchestrates four specialized agents trained via <strong>WAEPO</strong> with On-Policy Distillation (OPD) and Student-Informed Teacher Training (SITT).
+            <strong>Unified World-Model State Space.</strong> MEWM-Agent interconnects three core engines with a regulated four-layer memory hierarchy (Working &#x1D54E;, Episodic &#x1D53C;, Semantic &#x1D54A;, and Global &#x1D53E;) and bidirectional policy optimization:
+            (1) the <strong>State Representation Engine (SRE)</strong> encodes frame-wise observations into AU slots <code>A<sub>t</sub></code> and composite dual-timescale states <code>z<sub>t</sub> = (z<sub>t</sub><sup>s</sup>, z<sub>t</sub><sup>m</sup>, z<sub>t</sub><sup>e</sup>)</code> separating slow subject-specific baselines from fast transient facial motion and filtered affective beliefs;
+            (2) the <strong>Prediction and Rollout Engine (PRE)</strong> learns subject-specific facial dynamics, decomposes prediction deviations into scene, physiological, and expression components to derive the normalized salience statistic <code>S<sub>t</sub></code> for future event perception, and provides emotion-conditioned <code>rollout</code>, <code>score</code>, and <code>compare</code> primitives; and
+            (3) the <strong>Agent Coordination Engine (ACE)</strong> schedules four role-isolated agents equipped with MLLM semantic token masking (<code>mask</code>), with the reasoning policy trained via <strong>WAEPO</strong> coupling On-Policy Distillation (OPD) and Student-Informed Teacher Training (SITT).
           </p>
         </div>
 
         <figure class="image paper-figure" style="max-width: 1120px; margin: 0 auto 2.4rem;">
           <img src="static/images/F1.png" alt="Overall architecture of MEWM-Agent" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <p class="figure-note"><strong>Overall architecture of MEWM-Agent.</strong> SRE encodes AU-centered dual-timescale states, PRE derives ME candidates via the decomposed prediction error <em>S<sub>t</sub></em>, ACE coordinates four role-isolated agents over a four-layer memory system, and WAEPO optimizes the policy through On-Policy Distillation (OPD) with cascaded process rewards.</p>
+          <p class="figure-note"><strong>Overall architecture of MEWM-Agent.</strong> SRE encodes AU-centered dual-timescale states, PRE derives ME candidates from the decomposed prediction error <em>S<sub>t</sub></em>, ACE coordinates four role-isolated agents over a four-layer memory system, and WAEPO trains the reasoning policy through bidirectional OPD and SITT under cascaded process rewards.</p>
         </figure>
 
         <h3 class="subsection-heading">Role-Isolated Multi-Agent Collaboration</h3>
         <figure class="image paper-figure" style="max-width: 1080px; margin: 0 auto 1.8rem;">
           <img src="static/images/F2.png" alt="Role-isolated multi-agent framework of MEWM-Agent" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <p class="figure-note"><strong>Role-isolated multi-agent framework.</strong> Four MLLMs equipped with role-specific LoRA adapters coordinate through shared memory and engine services: the perception agent validates motion evidence, the structuring agent constructs AU temporal dynamic graphs, the reasoning agent generates causal CoT chains and emotion labels, and the verification agent returns audited evidence reports via counterfactual slot masking.</p>
+          <p class="figure-note"><strong>Role-isolated multi-agent framework.</strong> Four MLLM-based agents with role-specific low-rank adaptation (LoRA) adapters coordinate through shared memory and engine services: the perception agent validates motion evidence, the structuring agent constructs AU temporal graphs, the reasoning agent generates causal chains and emotion labels, and the critic-verification agent returns evidence reports via counterfactual token masking.</p>
         </figure>
 
         <div class="key-takeaways">
           <p class="takeaways-title">Key Architectural Takeaways</p>
           <ul>
-            <li>AU-centered dual-timescale states decouple transient micro-expression motion from subject-specific baseline drift and head movement.</li>
-            <li>Role-isolated perception, structuring, reasoning, and heterogeneous critic-verification agents enforce verifiable AU&rarr;emotion causal chains.</li>
-            <li>Four-layer memory preserves cross-segment baselines and evidence provenance within a strictly bounded token budget.</li>
+            <li>AU-centered dual-timescale states decouple fleeting micro-expression motion from subject-specific baseline drift and confounding facial activity.</li>
+            <li>Role-isolated agents combine PRE emotion-conditioned rollouts with counterfactual MLLM token masking to enforce verifiable AU&rarr;emotion causal chains.</li>
+            <li>Regulated four-layer memory preserves cross-segment baselines, disguise cues, and evidence provenance within a strictly bounded token budget.</li>
           </ul>
         </div>
       </div>
@@ -342,7 +340,7 @@
           <h3 class="subsection-heading" style="margin-top: 0 !important;">Long-Video MaE &amp; ME Spotting (Protocol 1)</h3>
           <p class="scp-table-caption">
             <strong>Table II: Long-Video MaE and ME Spotting Results (F1<sub>spot</sub>, IoU &ge; 0.5) of Traditional Methods and MLLMs on CAS(ME)<sup>2</sup>, SAMM-LV, CAS(ME)<sup>3</sup>, and 4DME.</strong>
-            <code>MEWM-Agent-T</code> denotes the SITT-refined 30B teacher (Qwen3-VL-30B-A3B), and <code>MEWM-Agent</code> denotes our 7B student (Qwen2.5-VL-7B) after WAEPO On-Policy Distillation. Overall columns are highlighted, and the best student performance on each metric is boxed.
+            <code>MEWM-Agent-T</code> denotes the SITT-adapted 30B teacher (Qwen3-VL-30B-A3B) listed for reference, and <code>MEWM-Agent</code> denotes our 7B student (Qwen2.5-VL-7B) trained by WAEPO. Overall columns are highlighted, and the best student performance on each metric is boxed.
           </p>
           <div class="scp-table-wrap">
             <table class="scp-results-table">
@@ -515,7 +513,7 @@
             </table>
           </div>
           <p class="scp-table-footnote">
-            Note: MaE and ME are counted separately, and Overall merges both counts. <sup>&dagger;</sup> denotes results cited from the original papers, which cover only CAS(ME)<sup>2</sup> and SAMM-LV. All MLLMs perform zero-shot spotting with identical frame sampling and unified prompts.
+            Note: MaE and ME are counted separately, and Overall merges both counts. <sup>&dagger;</sup> denotes results cited from the original papers, which cover only CAS(ME)<sup>2</sup> and SAMM-LV. All MLLMs perform zero-shot spotting with identical frame sampling and unified prompts. MEWM-Agent-T is the teacher of MEWM-Agent and is listed for reference.
           </p>
         </div>
 
@@ -675,7 +673,7 @@
         <div class="scp-table-block">
           <p class="scp-table-caption">
             <strong>Table IV: Coarse- and Fine-Grained Emotion Understanding Results on TP Intervals (BL: BLEU; RL: ROUGE-L).</strong>
-            TP-interval evaluation reflects understanding conditioned on spotted intervals. MEWM-Agent exhibits substantially smaller GT-to-TP degradation than all baselines because predictive spotting captures complete onset-apex-offset motion phases.
+            TP-interval evaluation reflects understanding conditioned on successful spotting. MEWM-Agent achieves smaller GT-to-TP drops on CAS(ME)<sup>2</sup>, SAMM-LV, and CAS(ME)<sup>3</sup> than Qwen3-VL-30B as complete motion phases captured by predictive spotting preserve usable AU evidence.
           </p>
           <div class="scp-table-wrap">
             <table class="scp-results-table table-wide-25">
@@ -827,7 +825,7 @@
           <h3 class="subsection-heading">End-to-End ME-LVQA: Event Counting, AU Set Prediction &amp; STRS (Protocol 3)</h3>
           <p class="scp-table-caption">
             <strong>Table V: ME-LVQA Results of Event Counting, AU Set Prediction, and End-to-End Evaluation on CAS(ME)<sup>2</sup>.</strong>
-            MEWM-Agent cuts total-count MAE by 53.8% relative to Qwen3-VL-30B (3.554 vs. 7.687), achieves an ME-count MAE of 0.446, and lifts end-to-end STRS to 0.207 (1.92&times; the strongest baseline).
+            MEWM-Agent cuts total-count MAE by 53.8% relative to Qwen3-VL-30B (3.554 vs. 7.687), achieves an ME-count MAE of 0.446, and attains an end-to-end STRS of 0.207 (1.13&times; Qwen3-VL-30B, the strongest baseline).
           </p>
           <div class="scp-table-wrap">
             <table class="scp-results-table">
@@ -859,12 +857,12 @@
                 <tr><td>Claude-Sonnet-4.5</td><td>10.497</td><td>12.313</td><td>7.279</td><td>9.549</td><td>6.211</td><td>7.779</td><td>0.229</td><td>0.145</td><td>0.142</td><td>0.317</td><td class="avg-col">0.045</td></tr>
 
                 <tr class="group-row"><td colspan="12">&#9679; <em>Open-source MLLMs</em></td></tr>
-                <tr><td>Qwen2.5-VL-7B</td><td>9.621</td><td>11.503</td><td>6.591</td><td>8.847</td><td>5.762</td><td>7.303</td><td>0.358</td><td>0.230</td><td>0.172</td><td>0.365</td><td class="avg-col">0.063</td></tr>
-                <tr><td>Qwen2.5-Omni-7B</td><td>9.408</td><td>11.249</td><td>6.442</td><td>8.671</td><td>5.633</td><td>7.144</td><td>0.368</td><td>0.236</td><td>0.179</td><td>0.381</td><td class="avg-col">0.068</td></tr>
-                <tr><td>Qwen2.5-VL-32B</td><td>8.431</td><td>10.127</td><td>5.763</td><td>7.814</td><td>4.998</td><td>6.398</td><td>0.401</td><td>0.257</td><td>0.213</td><td>0.439</td><td class="avg-col">0.093</td></tr>
-                <tr><td>Qwen3-VL-8B</td><td>9.214</td><td>11.013</td><td>6.322</td><td>8.527</td><td>5.436</td><td>6.982</td><td>0.374</td><td>0.239</td><td>0.185</td><td>0.397</td><td class="avg-col">0.073</td></tr>
-                <tr><td>Qwen3-VL-30B</td><td>7.687</td><td>9.341</td><td>5.194</td><td>7.218</td><td>4.541</td><td>5.869</td><td>0.436</td><td>0.281</td><td>0.224</td><td>0.482</td><td class="avg-col">0.108</td></tr>
-                <tr><td>GLM-4.1V-9B</td><td>9.423</td><td>11.208</td><td>6.441</td><td>8.594</td><td>5.502</td><td>7.003</td><td>0.369</td><td>0.236</td><td>0.191</td><td>0.392</td><td class="avg-col">0.075</td></tr>
+                <tr><td>Qwen2.5-VL-7B</td><td>9.621</td><td>11.503</td><td>6.591</td><td>8.847</td><td>5.762</td><td>7.303</td><td>0.358</td><td>0.230</td><td>0.208</td><td>0.371</td><td class="avg-col">0.077</td></tr>
+                <tr><td>Qwen2.5-Omni-7B</td><td>9.408</td><td>11.249</td><td>6.442</td><td>8.671</td><td>5.633</td><td>7.144</td><td>0.368</td><td>0.236</td><td>0.218</td><td>0.386</td><td class="avg-col">0.084</td></tr>
+                <tr><td>Qwen2.5-VL-32B</td><td>8.431</td><td>10.127</td><td>5.763</td><td>7.814</td><td>4.998</td><td>6.398</td><td>0.401</td><td>0.257</td><td>0.331</td><td>0.463</td><td class="avg-col">0.153</td></tr>
+                <tr><td>Qwen3-VL-8B</td><td>9.214</td><td>11.013</td><td>6.322</td><td>8.527</td><td>5.436</td><td>6.982</td><td>0.374</td><td>0.239</td><td>0.225</td><td>0.397</td><td class="avg-col">0.089</td></tr>
+                <tr><td>Qwen3-VL-30B</td><td>7.687</td><td>9.341</td><td>5.194</td><td>7.218</td><td>4.541</td><td>5.869</td><td>0.436</td><td>0.281</td><td>0.352</td><td>0.519</td><td class="avg-col">0.183</td></tr>
+                <tr><td>GLM-4.1V-9B</td><td>9.423</td><td>11.208</td><td>6.441</td><td>8.594</td><td>5.502</td><td>7.003</td><td>0.369</td><td>0.236</td><td>0.232</td><td>0.394</td><td class="avg-col">0.091</td></tr>
 
                 <tr class="group-row"><td colspan="12">&#9679; <em>Proposed Emotional World Model Agents</em></td></tr>
                 <tr class="teacher-row"><td>MEWM-Agent-T (Teacher)</td><td>2.891</td><td>3.987</td><td>0.371</td><td>0.784</td><td>2.543</td><td>3.419</td><td>0.524</td><td>0.371</td><td>0.397</td><td>0.613</td><td class="avg-col">0.243</td></tr>
@@ -878,21 +876,21 @@
         <div class="content has-text-justified" style="max-width: 1120px; margin: 2rem auto 0;">
           <h3 class="subsection-heading">Comparison Across Task Complexity Levels</h3>
           <p>
-            <strong>Compounding Advantages from Spotting to QA.</strong> Evaluating performance across Level 1 (ME Spotting), Level 2 (Interval Emotion Understanding &amp; Text Generation), and Level 3 (End-to-End ME-LVQA) reveals that MEWM-Agent's margin widens progressively with task complexity. Through On-Policy Distillation, our 7B student surpasses 30B/32B open-source backbones and proprietary MLLMs across all ten metrics, achieving 1.92&times;&ndash;2.33&times; higher composite STRS across the four benchmarks.
+            <strong>Compounding Advantages from Spotting to QA.</strong> Evaluating performance across Level 1 (ME Spotting), Level 2 (Interval Emotion Understanding &amp; Text Generation), and Level 3 (End-to-End ME-LVQA) shows that MEWM-Agent's margin widens with task complexity. Trained via bidirectional WAEPO, our 7B student surpasses zero-shot 30B/32B open-source backbones and proprietary MLLMs across all ten metrics, with its STRS advantage over the strongest baseline growing from 1.13&times; on CAS(ME)<sup>2</sup> to 1.34&times; on CAS(ME)<sup>3</sup> and 4DME.
           </p>
         </div>
 
         <figure class="image paper-figure" style="max-width: 1200px; margin: 0.9rem auto 1.2rem;">
           <img src="static/images/task_level_mewm_agent.png" alt="Task-level comparison of MEWM-Agent and MLLM baselines on CAS(ME)² across three evaluation levels" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <p class="figure-note"><strong>Task-level comparison of MEWM-Agent and MLLM baselines on CAS(ME)<sup>2</sup> across three evaluation levels:</strong> Level 1 (long-video ME spotting), Level 2 (ME understanding and causal description), and Level 3 (end-to-end ME-LVQA). MEWM-Agent achieves the best results on all ten metrics.</p>
+          <p class="figure-note"><strong>Task-level comparison of MEWM-Agent and MLLM baselines on CAS(ME)<sup>2</sup> at three levels:</strong> long-video ME spotting, ME understanding, and ME-LVQA. MEWM-Agent achieves the best results on all ten metrics.</p>
         </figure>
 
         <div class="key-takeaways">
           <p class="takeaways-title">Key Experimental Takeaways</p>
           <ul>
-            <li>Subject-specific predictive dynamics, rather than raw parameter scale, overcome the MaE/ME imbalance and enable a 7B student to outperform 30B+ MLLMs on subtle ME spotting.</li>
-            <li>AU-anchored descriptions yield 1.39&times; higher BLEU than Qwen3-VL-30B on CAS(ME)<sup>2</sup> and markedly reduce GT-to-TP recognition degradation.</li>
-            <li>Verified spotting and AU-graph filtering compound in ME-LVQA, cutting ME counting MAE to 0.446&ndash;0.573 and delivering 1.92&times;&ndash;2.33&times; higher STRS across all four datasets.</li>
+            <li>Subject-specific predictive dynamics and WAEPO enable a 7B backbone to surpass zero-shot MLLMs with more than four times as many parameters on both ME and MaE spotting.</li>
+            <li>AU-grounded descriptions achieve 1.40&times; higher BLEU than Qwen3-VL-30B on CAS(ME)<sup>2</sup> (+0.117 BLEU, +0.165 ROUGE-L) through token-level distillation on SITT-adapted teacher trajectories.</li>
+            <li>Verified spotting and AU-graph filtering compound in ME-LVQA, cutting ME counting MAE to 0.446&ndash;0.573 and delivering 1.13&times;&ndash;1.34&times; higher STRS than the strongest baseline across all four datasets.</li>
           </ul>
         </div>
       </div>
@@ -907,20 +905,20 @@
         <h3 class="subsection-heading" style="margin-top: 0 !important;">Cumulative Ablation of Core Modules</h3>
         <div class="content has-text-justified" style="max-width: 1120px; margin: 0 auto 1rem;">
           <p>
-            <strong>Progressive Module Contributions on CAS(ME)<sup>2</sup>.</strong> Starting from the Base MLLM and progressively incorporating SRE, PRE, ACE, and WAEPO reveals how each component resolves a distinct bottleneck: SRE supplies AU-centered dual-timescale baselines (+0.058 F1<sub>spot</sub>, +0.097 F1<sub>reg</sub><sup>TP</sup>), PRE formulates future event perception and refines event counting, ACE's four-agent verification loop filters spurious proposals and sharpens AU attribution (lifting F1<sub>spot</sub> to 0.348 and AU-F1 to 0.432), and WAEPO with On-Policy Distillation delivers the largest leap in recognition and causal reasoning (reaching F1<sub>reg</sub><sup>TP</sup> = 0.571 and STRS = 0.207).
+            <strong>Progressive Module Contributions on CAS(ME)<sup>2</sup>.</strong> Starting from Base and progressively incorporating SRE, PRE, ACE, and WAEPO confirms that each module resolves a distinct bottleneck: SRE supplies AU-centered dual-timescale baselines (+0.058 F1<sub>spot</sub> to 0.283, +0.097 F1<sub>reg</sub><sup>TP</sup> to 0.444), PRE enables future event perception and refines total-count MAE/RMSE from 6.399/8.528 to 5.377/7.442 prior to agent verification, ACE's role-isolated verification filters spurious candidates and tightens AU attribution (raising F1<sub>spot</sub> to 0.355, F1<sub>reg</sub><sup>TP</sup> to 0.458, AU F1 to 0.452, and STRS to 0.163), and WAEPO delivers the largest recognition gain across all stages (+0.113 F1<sub>reg</sub><sup>TP</sup> to 0.571, +0.044 STRS to 0.207).
           </p>
         </div>
 
         <figure class="image paper-figure" style="max-width: 1180px; margin: 0 auto 2.4rem;">
           <img src="static/images/ablation_grid_2x5.png" alt="Cumulative ablation of core modules (Base, +SRE, +PRE, +ACE, +WAEPO) across ten metrics on CAS(ME)²" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <p class="figure-note"><strong>Cumulative ablation of core modules on CAS(ME)<sup>2</sup>.</strong> Each panel reports one metric as SRE, PRE, ACE, and WAEPO are progressively added to Base. Solid lines connect progressive configurations, and dashed lines connect Base to the full configuration.</p>
+          <p class="figure-note"><strong>Cumulative ablation of core modules on CAS(ME)<sup>2</sup>.</strong> Each panel reports one metric as SRE, PRE, ACE, and WAEPO are progressively added to Base. Solid lines connect progressive configurations, and dashed lines connect Base to the full configuration. MAE and RMSE denote total-count errors.</p>
         </figure>
 
         <!-- Tables XII & XIII: Hyperparameter Sensitivity & WAEPO RL Comparison -->
         <h3 class="subsection-heading">WAEPO Policy Optimization &amp; Hyperparameter Sensitivity (Tables XII &amp; XIII)</h3>
         <div class="content has-text-justified" style="max-width: 1120px; margin: 0 auto 1.2rem;">
           <p>
-            <strong>Eliminating Advantage Inversion via On-Policy Distillation.</strong> Mixing high-reward anchor trajectories directly into group normalization inflates the baseline and inverts advantages for 22.4% of on-policy samples (V1), suppressing exploration. By computing advantage baselines exclusively from student samples, routing SITT-aligned teacher trajectories through a decoupled likelihood term with bounded teacher ratio <code>G<sub>t</sub> / G &lt; 1</code>, and enforcing PRE-derived cascaded rewards, <strong>WAEPO</strong> reduces advantage inversion <code>&eta;<sub>inv</sub></code> to <strong>0.3%</strong> (vs. 19.7% in GRPO and 10.9% in P-GRPO) while achieving peak end-to-end performance at <code>G = 16, G<sub>t</sub> = 8</code> (STRS = <strong>0.207</strong>).
+            <strong>Bidirectional Teacher-Student Alignment without Advantage Inversion.</strong> Mixing high-reward anchor trajectories directly into group normalization inflates the baseline and inverts advantages for 22.4% of on-policy samples (V1), suppressing exploration. By computing advantage baselines exclusively from student samples, transferring verified teacher trajectories via token-level distillation (OPD) with off-policy share <code>&nu; = G<sub>t</sub> / (G + G<sub>t</sub>) &lt; 1/2</code>, adapting the teacher to the student-imitable region via SITT, and enforcing PRE-derived cascaded rewards, <strong>WAEPO</strong> reduces advantage inversion <code>&eta;<sub>inv</sub></code> to <strong>0.3%</strong> (vs. 19.7% in GRPO and 10.9% in P-GRPO) and reaches peak performance at <code>G = 16, G<sub>t</sub> = 8</code> (STRS = <strong>0.207</strong>).
           </p>
         </div>
 
@@ -929,7 +927,7 @@
           <div class="column is-6">
             <p class="scp-table-caption">
               <strong>Table XII: Sensitivity to the Online Group Size <em>G</em> and the Teacher Trajectory Count <em>G<sub>t</sub></em> with <em>G<sub>t</sub> &le; G</em> on CAS(ME)<sup>2</sup>.</strong>
-              Peak performance occurs at <code>G = 16, G<sub>t</sub> = 8</code> (<code>G<sub>t</sub>/G = 0.50</code>), whereas <code>G<sub>t</sub> = G</code> degrades STRS due to off-policy gradient dominance.
+              Peak performance occurs at <code>G = 16, G<sub>t</sub> = 8</code> (<code>G<sub>t</sub>/G = 0.50</code>), whereas <code>G<sub>t</sub> = G</code> lowers STRS to 0.170 and 0.175 due to off-policy gradient dominance.
             </p>
             <div class="scp-table-wrap">
               <table class="scp-results-table">
@@ -948,22 +946,22 @@
                   <tr><td rowspan="2" style="text-align: center; font-weight: 700;">4</td><td>2</td><td>0.50</td><td>0.356</td><td>0.609</td><td>0.460</td><td class="avg-col">0.164</td></tr>
                   <tr><td>4</td><td>1.00</td><td>0.357</td><td>0.615</td><td>0.467</td><td class="avg-col">0.167</td></tr>
 
-                  <tr><td rowspan="3" style="text-align: center; font-weight: 700; background: #f8fafc;">8</td><td>2</td><td>0.25</td><td>0.359</td><td>0.634</td><td>0.488</td><td class="avg-col">0.174</td></tr>
-                  <tr><td>4</td><td>0.50</td><td>0.360</td><td>0.631</td><td>0.485</td><td class="avg-col">0.172</td></tr>
+                  <tr><td rowspan="3" style="text-align: center; font-weight: 700; background: #f8fafc;">8</td><td>2</td><td>0.25</td><td>0.359</td><td>0.634</td><td>0.488</td><td class="avg-col">0.175</td></tr>
+                  <tr><td>4</td><td>0.50</td><td>0.360</td><td>0.631</td><td>0.485</td><td class="avg-col">0.175</td></tr>
                   <tr><td>8</td><td>1.00</td><td>0.356</td><td>0.620</td><td>0.472</td><td class="avg-col">0.168</td></tr>
 
-                  <tr><td rowspan="4" style="text-align: center; font-weight: 700;">16</td><td>2</td><td>0.13</td><td>0.360</td><td>0.633</td><td>0.487</td><td class="avg-col">0.173</td></tr>
-                  <tr><td>4</td><td>0.25</td><td>0.361</td><td>0.637</td><td>0.491</td><td class="avg-col">0.176</td></tr>
+                  <tr><td rowspan="4" style="text-align: center; font-weight: 700;">16</td><td>2</td><td>0.13</td><td>0.360</td><td>0.633</td><td>0.487</td><td class="avg-col">0.175</td></tr>
+                  <tr><td>4</td><td>0.25</td><td>0.361</td><td>0.637</td><td>0.491</td><td class="avg-col">0.177</td></tr>
                   <tr class="ours-row">
                     <td>8</td><td>0.50</td>
                     <td><span class="boxed-best">0.363</span></td><td><span class="boxed-best">0.641</span></td><td><span class="boxed-best">0.571</span></td><td class="avg-col deep-cell">0.207</td>
                   </tr>
-                  <tr><td>16</td><td>1.00</td><td>0.358</td><td>0.623</td><td>0.475</td><td class="avg-col">0.169</td></tr>
+                  <tr><td>16</td><td>1.00</td><td>0.358</td><td>0.623</td><td>0.475</td><td class="avg-col">0.170</td></tr>
 
-                  <tr><td rowspan="4" style="text-align: center; font-weight: 700; background: #f8fafc;">32</td><td>2</td><td>0.06</td><td>0.358</td><td>0.629</td><td>0.482</td><td class="avg-col">0.171</td></tr>
-                  <tr><td>4</td><td>0.13</td><td>0.360</td><td>0.636</td><td>0.490</td><td class="avg-col">0.175</td></tr>
+                  <tr><td rowspan="4" style="text-align: center; font-weight: 700; background: #f8fafc;">32</td><td>2</td><td>0.06</td><td>0.358</td><td>0.629</td><td>0.482</td><td class="avg-col">0.173</td></tr>
+                  <tr><td>4</td><td>0.13</td><td>0.360</td><td>0.636</td><td>0.490</td><td class="avg-col">0.176</td></tr>
                   <tr><td>8</td><td>0.25</td><td>0.361</td><td>0.639</td><td>0.493</td><td class="avg-col">0.178</td></tr>
-                  <tr><td>16</td><td>0.50</td><td>0.359</td><td>0.632</td><td>0.488</td><td class="avg-col">0.174</td></tr>
+                  <tr><td>16</td><td>0.50</td><td>0.359</td><td>0.632</td><td>0.488</td><td class="avg-col">0.175</td></tr>
                 </tbody>
               </table>
             </div>
@@ -972,8 +970,8 @@
           <!-- Table XIII: WAEPO Variants & RL Baselines -->
           <div class="column is-6">
             <p class="scp-table-caption">
-              <strong>Table XIII: Comparison of WAEPO variants V1&ndash;V3 and RL baselines GRPO, PPO, DAPO, P-GRPO, and OPD on CAS(ME)<sup>2</sup>.</strong>
-              <code>&eta;<sub>inv</sub> (%)</code> denotes the advantage inversion rate (lower is better). WAEPO (V3) cuts inversion to 0.3% and outperforms all RL baselines by +0.033 to +0.055 in STRS.
+              <strong>Table XIII: Comparison of WAEPO Variants and RL Baselines on CAS(ME)<sup>2</sup>.</strong>
+              <code>&eta;<sub>inv</sub> (%)</code> denotes the advantage inversion rate (lower is better). WAEPO (V3) cuts inversion to 0.3% and surpasses all RL baselines by +0.035 to +0.055 in STRS.
             </p>
             <div class="scp-table-wrap">
               <table class="scp-results-table">
@@ -990,13 +988,13 @@
                   <tr class="group-row"><td colspan="5">&#9679; <em>RL Method Comparison</em></td></tr>
                   <tr><td>GRPO</td><td>0.355</td><td>0.474</td><td class="avg-col">0.168</td><td>19.7</td></tr>
                   <tr><td>PPO</td><td>0.339</td><td>0.449</td><td class="avg-col">0.152</td><td>15.2</td></tr>
-                  <tr><td>DAPO</td><td>0.346</td><td>0.463</td><td class="avg-col">0.161</td><td>13.8</td></tr>
-                  <tr><td>P-GRPO</td><td>0.351</td><td>0.482</td><td class="avg-col">0.170</td><td>10.9</td></tr>
-                  <tr><td>OPD only</td><td>0.357</td><td>0.496</td><td class="avg-col">0.174</td><td>2.1</td></tr>
+                  <tr><td>DAPO</td><td>0.346</td><td>0.463</td><td class="avg-col">0.160</td><td>13.8</td></tr>
+                  <tr><td>P-GRPO</td><td>0.351</td><td>0.482</td><td class="avg-col">0.169</td><td>10.9</td></tr>
+                  <tr><td>OPD only</td><td>0.356</td><td>0.486</td><td class="avg-col">0.173</td><td>1.6</td></tr>
 
                   <tr class="group-row"><td colspan="5">&#9679; <em>WAEPO Variants</em></td></tr>
                   <tr><td>V1: Verified anchors only</td><td>0.355</td><td>0.474</td><td class="avg-col">0.168</td><td>22.4</td></tr>
-                  <tr><td>V2: + Decoupled baseline</td><td>0.357</td><td>0.496</td><td class="avg-col">0.174</td><td>2.1</td></tr>
+                  <tr><td>V2: + Decoupled baseline</td><td>0.357</td><td>0.496</td><td class="avg-col">0.177</td><td>2.1</td></tr>
                   <tr class="ours-row">
                     <td>V3: WAEPO (Ours)</td>
                     <td><span class="boxed-best">0.363</span></td>
@@ -1011,9 +1009,9 @@
             <div class="key-takeaways" style="margin-top: 1.25rem;">
               <p class="takeaways-title">Optimization Takeaways</p>
               <ul>
-                <li>Student-only advantage baselines eliminate the 22.4% advantage inversion induced by naive anchor mixing.</li>
-                <li>Enforcing <code>G<sub>t</sub> / G &in; [0.25, 0.50]</code> balances teacher guidance with student on-policy exploration.</li>
-                <li>Cascaded PRE process rewards unlock +0.075 higher F1<sub>reg</sub><sup>TP</sup> over standalone OPD.</li>
+                <li>Student-only advantage baselines and SITT-aligned teacher trajectories cut advantage inversion from 22.4% (V1) to 0.3%.</li>
+                <li>Enforcing <code>G<sub>t</sub> &lt; G</code> (<code>G<sub>t</sub> / G &in; [0.25, 0.50]</code>) keeps off-policy share below 1/2 and balances distillation with exploration.</li>
+                <li>PRE-derived cascaded process rewards unlock +0.085 higher F1<sub>reg</sub><sup>TP</sup> over standalone OPD (+0.075 over V2).</li>
               </ul>
             </div>
           </div>
@@ -1031,17 +1029,17 @@
         <div class="content has-text-justified" style="max-width: 1080px; margin: 0 auto 1.2rem;">
           <p>
             <strong>Tracing Multi-Agent Collaboration &amp; Counterfactual Verification on a Long Video.</strong>
-            In <strong>Step 1</strong>, dual-threshold hysteresis on the decomposed statistic <code>S<sub>t</sub></code> detects five candidate segments, and boundary rescanning confirms three MEs (53.17&ndash;53.80 s, 61.60&ndash;62.10 s, 74.43&ndash;74.93 s) and two MaEs.
-            In <strong>Step 2</strong>, the perception agent isolates salient lateral-upward motion at the mouth corners and forwards magnitude&ndash;direction&ndash;coherence triplets to the structuring agent, which identifies an active <span class="au-verified">AU14</span> leading and inhibiting a weak left-sided <span class="au-weak">AU12</span>, matching the antagonism prototype in &#x1D54A;.
-            While static evidence slightly favors <span class="au-emotion">Happiness</span> from unilateral <span class="au-weak">AU12</span>, dynamic consistency favors <span class="au-emotion">Anger</span> (margin 0.09).
-            The critic-verification agent computes slot necessity (<span class="au-verified">AU14</span> MNI = 0.44) and triggers a counterfactual rollout comparison that rules out <span class="au-emotion">Happiness</span> due to missing <span class="au-fabricat">AU6</span> co-activation and an unsustained <span class="au-weak">AU12</span> apex.
-            In <strong>Step 3</strong>, global memory &#x1D53E; links all three frozen event nodes in &#x1D53C; to produce verified chains (<span class="au-verified">AU14</span> &rarr; <span class="au-weak">AU12</span> &rarr; <span class="au-emotion">Anger</span> for the 1st and 3rd MEs; <span class="au-verified">AU2</span> &rarr; <span class="au-weak">AU4</span> &rarr; <span class="au-emotion">Others</span> for the 2nd ME), matching ground-truth annotations.
+            In <strong>Step 1</strong>, dual-threshold hysteresis on the salience statistic <code>S<sub>t</sub></code> detects five candidate segments, and boundary rescanning confirms three MEs (53.17&ndash;53.80 s, 61.60&ndash;62.10 s, 74.43&ndash;74.93 s) and two MaEs.
+            In <strong>Step 2</strong>, the perception agent isolates salient lateral-upward motion at the mouth corners and forwards magnitude&ndash;direction&ndash;coherence measurements to the structuring agent, which identifies an active <span class="au-verified">AU14</span> leading and inhibiting a weak left-sided <span class="au-weak">AU12</span>, consistent with the antagonism prototype in &#x1D54A;.
+            While static evidence sufficiency slightly favors <span class="au-emotion">Happiness</span> due to the one-sided <span class="au-weak">AU12</span>, dynamics consistency favors <span class="au-emotion">Anger</span> because <span class="au-weak">AU12</span> never reaches a sustained apex (fused margin 0.09).
+            The critic-verification agent identifies <span class="au-verified">AU14</span> as the most necessary AU under semantic token masking (<code>&#x1D4A9;<sub>k</sub> = 0.44</code>) and issues a <code>rollout</code> comparison that rejects <span class="au-emotion">Happiness</span> due to missing <span class="au-fabricat">AU6</span> co-activation and an unsustained <span class="au-weak">AU12</span> apex.
+            In <strong>Step 3</strong>, global memory &#x1D53E; links all three frozen ME nodes in &#x1D53C; to assign verified chains (<span class="au-verified">AU14</span> &rarr; <span class="au-weak">AU12</span> &rarr; <span class="au-emotion">Anger</span> for the 1st and 3rd MEs; <span class="au-verified">AU2</span> &rarr; <span class="au-weak">AU4</span> &rarr; <span class="au-emotion">Others</span> for the 2nd ME), matching all annotations.
           </p>
         </div>
 
         <figure class="image paper-figure" style="max-width: 1140px; margin: 0.8rem auto 1.2rem;">
           <img src="static/images/F4.png" alt="End-to-end case of MEWM-Agent on a long video showing Step 1 spotting, Step 2 multi-agent interaction with memory, and Step 3 final prediction report" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <p class="figure-note"><strong>End-to-end case of MEWM-Agent on a long video.</strong> Step 1 detects five candidates from the decomposed prediction error and rescans them to confirm three MEs and two MaEs. Step 2 shows the four-agent analysis of the first ME with memory reads and writes. Step 3 reports the final spotting intervals and AU-to-emotion chains for all three MEs.</p>
+          <p class="figure-note"><strong>End-to-end case of MEWM-Agent on a long video.</strong> Step 1 detects five candidates from the prediction error and rescans them to confirm three MEs and two MaEs. Step 2 shows the four-agent analysis of the first ME with memory reads and writes. Step 3 reports the final spotting intervals and AU-to-emotion chains for the three MEs.</p>
         </figure>
       </div>
     </section>
@@ -1052,9 +1050,9 @@
       <div class="container is-max-widescreen">
         <h2 class="title is-3 has-text-centered" id="conclusion">Conclusion</h2>
         <div class="columns is-centered">
-          <div class="column is-8 content has-text-justified">
+          <div class="column is-10 content has-text-justified">
             <p>
-              We presented <strong>MEWM-Agent</strong>, a multi-agent interactive emotional world model for long-video micro-expression question answering (ME-LVQA). The State Representation Engine (SRE) encodes observations into AU-centered dual-timescale historical states, from which the Prediction and Rollout Engine (PRE) learns subject-specific facial dynamics and formulates event spotting as future event perception. Building on this foundation, the Agent Coordination Engine (ACE) organizes evidence-grounded reasoning along motion, AU, emotion, and counterfactual verification chains, sustained by a four-layer working, episodic, semantic, and global memory system with evidence token regulation. World Model Anchored Evidence-guided Policy Optimization (WAEPO) stabilizes policy optimization through On-Policy Distillation, student-only advantage baselines, and PRE-derived cascaded process rewards. Together, these components ground spotting, attribution, verification, and narration in a shared dynamic state space, enabling reproducible affective reasoning over long videos.
+              We presented <strong>MEWM-Agent</strong>, a multi-agent interactive emotional world model for long-video micro-expression question answering (ME-LVQA). The State Representation Engine (SRE) encodes observations into AU-centered dual-timescale historical states, from which the Prediction and Rollout Engine (PRE) learns subject-specific facial dynamics and formulates event spotting as future event perception. Building on these candidates, the Agent Coordination Engine (ACE) organizes evidence-grounded reasoning across the motion, AU, emotion, and verification levels and tests emotion hypotheses through emotion-conditioned rollouts and counterfactual token masking, supported by a four-layer working, episodic, semantic, and global memory system with evidence token regulation. World Model Anchored Evidence-guided Policy Optimization (WAEPO) trains the reasoning policy through bidirectional teacher-student information exchange, in which On-Policy Distillation (OPD) transfers verified teacher trajectories via token-level distillation over student-only advantage baselines, Student-Informed Teacher Training (SITT) adapts the teacher trajectory distribution to the student, and PRE-derived cascaded process rewards constrain both policies by outcome correctness, evidence sufficiency, and causal consistency. Experiments on four long-video datasets demonstrate that a 7B student trained by WAEPO attains state-of-the-art performance across ME spotting, ME understanding, and ME-LVQA.
             </p>
           </div>
         </div>
